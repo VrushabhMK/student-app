@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>University Portal — Login & Dashboard</title>
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- LOGIN / REGISTER VIEWS -->
+    <div id="authView" class="auth-container">
+      <div class="auth-card" id="loginCard">
+        <!-- Logo uses your uploaded image path -->
+        <img class="logo" src="/mnt/data/ccf0e03d-8c54-4d1f-b15f-29483d44df71.jpg" alt="logo" />
+        <h1>University Portal</h1>
+        <p class="muted">Sign in to access your dashboard</p>
+
+        <form id="loginForm" class="form">
+          <label>Email
+            <input id="loginEmail" type="email" placeholder="you@example.com" required />
+          </label>
+          <label>Password
+            <input id="loginPassword" type="password" placeholder="••••••" required />
+          </label>
+
+          <div class="row">
+            <button type="submit" class="btn primary">Sign In</button>
+            <button type="button" id="showRegister" class="btn outline">Create account</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="auth-card hidden" id="registerCard">
+        <h2>Create account</h2>
+        <form id="registerForm" class="form">
+          <label>Full name
+            <input id="regName" type="text" required />
+          </label>
+          <label>Email
+            <input id="regEmail" type="email" required />
+          </label>
+          <label>Password
+            <input id="regPassword" type="password" minlength="6" required />
+          </label>
+          <label>Confirm password
+            <input id="regConfirm" type="password" minlength="6" required />
+          </label>
+
+          <div class="row">
+            <button class="btn primary" type="submit">Create</button>
+            <button type="button" id="cancelRegister" class="btn outline">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- DASHBOARD (hidden until login) -->
+    <div id="dashboardView" class="hidden">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-title">Uni Portal</div>
+          <div class="brand-sub muted">Student Dashboard</div>
+        </div>
+
+        <nav>
+          <ul>
+            <li class="active" data-section="overview">Overview</li>
+            <li data-section="courses">Courses</li>
+            <li data-section="registration">Student Registration</li>
+            <li data-section="profile">Profile</li>
+            <li data-section="settings">Settings</li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div id="sideUserEmail" class="muted">you@example.com</div>
+          <button id="logoutBtn" class="btn small outline">Logout</button>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div class="search">
+            <input id="dashSearch" placeholder="Search courses / instructors..." />
+          </div>
+          <div class="top-actions">
+            <button id="btnNewStudent" class="btn">New Student</button>
+          </div>
+        </header>
+
+        <section class="content">
+          <!-- OVERVIEW -->
+          <div id="overview" class="view-section">
+            <div class="hero">
+              <h2>Welcome, <span id="displayName">Student</span> 👋</h2>
+              <p class="muted">Quick snapshot of your registrations and progress.</p>
+            </div>
+
+            <div class="cards">
+              <div class="card stat">
+                <div class="stat-title">Registered</div>
+                <div class="stat-value" id="statRegistered">0</div>
+              </div>
+              <div class="card stat">
+                <div class="stat-title">Credits</div>
+                <div class="stat-value" id="statCredits">0</div>
+              </div>
+              <div class="card stat">
+                <div class="stat-title">Progress</div>
+                <div class="stat-value" id="statProgress">0%</div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3>Available Courses</h3>
+              <div class="table-wrap">
+                <table id="coursesTable">
+                  <thead><tr><th>Code</th><th>Title</th><th>Instructor</th><th>Credits</th><th>Action</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- COURSES (duplicate view) -->
+          <div id="courses" class="view-section hidden">
+            <h3>All courses</h3>
+            <div class="table-wrap">
+              <table id="coursesTable2">
+                <thead><tr><th>Code</th><th>Title</th><th>Instructor</th><th>Credits</th><th>Action</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- REGISTRATION (form-based) -->
+          <div id="registration" class="view-section hidden">
+            <h3>Student Registration</h3>
+            <form id="studentForm" class="card form-card">
+              <label>Full Name
+                <input id="st_name" type="text" required />
+              </label>
+              <label>Email Address
+                <input id="st_email" type="email" required />
+              </label>
+              <label>Phone
+                <input id="st_phone" type="tel" />
+              </label>
+              <div class="form-actions">
+                <button type="submit" class="btn primary">Register Student</button>
+                <button type="button" id="cancelStudent" class="btn outline">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- PROFILE -->
+          <div id="profile" class="view-section hidden">
+            <h3>Profile</h3>
+            <form id="profileForm" class="card form-card">
+              <label>Full name
+                <input id="pfName" type="text" />
+              </label>
+              <label>Email (readonly)
+                <input id="pfEmail" type="email" readonly />
+              </label>
+              <div class="row">
+                <button type="submit" class="btn primary">Save</button>
+                <button id="pfCancel" type="button" class="btn outline">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- SETTINGS -->
+          <div id="settings" class="view-section hidden">
+            <h3>Settings</h3>
+            <p class="muted">Demo settings area.</p>
+          </div>
+        </section>
+
+        <footer class="footer">University Portal • Demo</footer>
+      </main>
+    </div>
+
+  </div>
+
+  <div id="toasts" class="toasts"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
